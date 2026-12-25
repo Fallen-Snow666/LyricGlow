@@ -133,7 +133,7 @@ public sealed class Surface : FrameworkElement
     private void DrawChrome(DrawingContext dc,Palette p,double w,double h)
     {
         double x=20;
-        double right=w-(Hovering?168:20);
+        double right=w-(Hovering?197:20);
         bool timeline=Options.ShowProgress && Duration>0;
         if(Options.ShowBars && Notice==null)
         {

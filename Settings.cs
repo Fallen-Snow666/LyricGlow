@@ -10,6 +10,7 @@ internal sealed class Settings
     public int Theme {get;set;}
     public bool Online {get;set;} = true;
     public bool CrossPlatform {get;set;} = true;
+    public bool Topmost {get;set;} = true;
     public LyricsPlatform Platform {get;set;} = LyricsPlatform.Auto;
     public string QrcFolder {get;set;} = "";
     public bool Bare {get;set;}

@@ -136,7 +136,7 @@ internal static class Checks
         CaptureAfterLayout(view,"sync.png");
         view.Command!("font:default");
         var restore=System.Text.Json.JsonSerializer.Deserialize<Settings>(System.Text.Json.JsonSerializer.Serialize(cfg));
-        if(restore is not {FontKey:"default", ShowTitle:true, ShowBars:true, ShowArtist:true, ShowProgress:true, Motion:true, Platform:LyricsPlatform.Auto})
+        if(restore is not {FontKey:"default", ShowTitle:true, ShowBars:true, ShowArtist:true, ShowProgress:true, Motion:true, Topmost:true, Platform:LyricsPlatform.Auto})
             throw new Exception("Settings reload failure");
         var dir=Path.Combine(Path.GetTempPath(),"LyricGlowTest_"+Guid.NewGuid().ToString("N"));
         try

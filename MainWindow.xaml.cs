@@ -17,6 +17,8 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer monitor = new() {Interval=TimeSpan.FromMilliseconds(360)};
     private readonly DispatcherTimer frame = new(DispatcherPriority.Render);
     private readonly EventWaitHandle wake = new(false,EventResetMode.AutoReset,@"Local\LyricGlow.Show");
+    private bool? pinShown;
+    private int pinTheme=-1;
     private RegisteredWaitHandle? listener;
     private Forms.NotifyIcon? tray;
     private CancellationTokenSource request = new();
@@ -50,6 +52,8 @@ public partial class MainWindow : Window
         var area = SystemParameters.WorkArea;
         Width=Math.Clamp(cfg.Width,380,Math.Max(380,area.Width));
         Art.Theme=cfg.Theme=Math.Clamp(cfg.Theme,0,2);
+        Topmost=cfg.Topmost;
+        SyncPin();
         SetZoom(cfg.Zoom);
         if(cfg.Y>=area.Top && cfg.Y<area.Bottom && cfg.X>=area.Left-10 && cfg.X+Width<=area.Right+10)
         { Left=cfg.X; Top=Math.Min(area.Bottom-Height,cfg.Y); }
@@ -135,6 +139,13 @@ public partial class MainWindow : Window
         active=null;
         local=true;
         SetContent(Checks.Sample,"","手动导入");
+        if(!cfg.Topmost || !Topmost || !(PinButton.ToolTip?.ToString()?.Contains("取消置顶")??false))
+            throw new Exception("Pinned window state missing");
+        Pin(null,new());
+        if(cfg.Topmost || Topmost || !(PinButton.ToolTip?.ToString()?.Contains("点击置顶")??false))
+            throw new Exception("Unpin toolbar action failed");
+        Pin(null,new());
+        if(!cfg.Topmost || !Topmost) throw new Exception("Restore pinned state failed");
         Lock(null,new());
         if((GetStyle(handle,ExStyle)&Transparent)==0 || Controls.IsVisible) throw new Exception("Click-through failed");
         var shortcut=Art.Notice;
@@ -149,7 +160,7 @@ public partial class MainWindow : Window
         Art.Notice=null;
         Update();
         Checks.CaptureAfterLayout(Panel,"theme.png");
-        File.WriteAllText("ui-check.txt","Multilingual shaping, estimated timeline, bilingual display, toggle, seek, fonts, settings, hover, lock, local pause & resume, theme OK. "+shortcut);
+        File.WriteAllText("ui-check.txt","Pinned-window toggle, multilingual shaping, estimated timeline, bilingual display, toggle, seek, fonts, settings, hover, lock, local pause & resume, theme OK. "+shortcut);
     }
 
     private void Center()
@@ -297,6 +308,7 @@ public partial class MainWindow : Window
     private void Update()
     {
         long now=Environment.TickCount64;
+        SyncPin();
         if(Art.Notice!=null && now>=noticeUntil) Art.Notice=null;
         double current=Position;
         if(!local && durationHint>0 && current>durationHint) current=durationHint;
@@ -435,6 +447,24 @@ public partial class MainWindow : Window
         cfg.Theme=Art.Theme=(Art.Theme+1)%3;
         Notice("配色  ·  "+Art.ThemeName);
     }
+    private void Pin(object? sender,RoutedEventArgs e)
+    {
+        cfg.Topmost=!cfg.Topmost;
+        Topmost=cfg.Topmost;
+        SyncPin();
+        Save();
+        Notice(cfg.Topmost?"窗口已置顶":"已取消置顶");
+    }
+    private void SyncPin()
+    {
+        if(pinShown==cfg.Topmost && pinTheme==Art.Theme) return;
+        pinShown=cfg.Topmost;
+        pinTheme=Art.Theme;
+        PinButton.Content="\uE718";
+        PinButton.Foreground=cfg.Topmost?Surface.Ink(Surface.Themes[Art.Theme].Active):Surface.Ink(0xFFFFFF,145);
+        PinButton.Opacity=cfg.Topmost?1:.62;
+        PinButton.ToolTip=cfg.Topmost?"窗口已置顶 · 点击取消置顶":"窗口未置顶 · 点击置顶";
+    }
     private void SetZoom(double value)
     {
         Art.Zoom=cfg.Zoom=Math.Clamp(value,.8,1.6);
@@ -467,7 +497,7 @@ public partial class MainWindow : Window
     {
         if(locked) Lock(null,new());
         if (!IsVisible) Show();
-        WindowState=WindowState.Normal; Topmost=true;
+        WindowState=WindowState.Normal; Topmost=cfg.Topmost;
     }
     private nint Hook(nint hwnd,int msg,nint wParam,nint lParam,ref bool handled)
     {

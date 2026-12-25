@@ -44,6 +44,7 @@
                 VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,4,12,0">
       <Button x:Name="PlayButton" Content="&#xE768;" Click="Play" ToolTip="播放 / 暂停"/>
       <Button Content="&#xE790;" Click="Theme" ToolTip="切换配色"/>
+      <Button x:Name="PinButton" Content="&#xE718;" Click="Pin" ToolTip="窗口已置顶 · 点击取消置顶"/>
       <Button Content="&#xE72E;" Click="Lock" ToolTip="锁定并穿透 · 托盘双击解锁"/>
       <Button Content="&#xE712;" Click="More" ToolTip="桌面歌词设置"/>
       <Button Content="&#xE711;" Click="Quit" ToolTip="退出浮光"/>
