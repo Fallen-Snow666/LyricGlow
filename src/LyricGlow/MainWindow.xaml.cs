@@ -141,16 +141,27 @@ public partial class MainWindow : Window
         SetContent(Checks.Sample,"","手动导入");
         if(!cfg.Topmost || !Topmost || !(PinButton.ToolTip?.ToString()?.Contains("取消置顶")??false))
             throw new Exception("Pinned window state missing");
+        SetHover(true);
+        Checks.CaptureAfterLayout(Panel,"pin-on.png");
         Pin(null,new());
-        if(cfg.Topmost || Topmost || !(PinButton.ToolTip?.ToString()?.Contains("点击置顶")??false))
+        if(cfg.Topmost || Topmost || PinGlyph.Text!="\uE840" || PinGlyph.RenderTransform is not System.Windows.Media.RotateTransform {Angle:0} ||
+           !(PinButton.ToolTip?.ToString()?.Contains("点击置顶")??false))
             throw new Exception("Unpin toolbar action failed");
+        Checks.CaptureAfterLayout(Panel,"pin-off.png");
         Pin(null,new());
-        if(!cfg.Topmost || !Topmost) throw new Exception("Restore pinned state failed");
+        if(!cfg.Topmost || !Topmost || PinGlyph.Text!="\uE840" || PinGlyph.RenderTransform is not System.Windows.Media.RotateTransform {Angle:-45})
+            throw new Exception("Restore pinned state failed");
+        SetHover(false);
+        Pin(null,new());
+        if(cfg.Topmost || Topmost) throw new Exception("Pre-lock unpin failed");
         Lock(null,new());
-        if((GetStyle(handle,ExStyle)&Transparent)==0 || Controls.IsVisible) throw new Exception("Click-through failed");
+        if((GetStyle(handle,ExStyle)&Transparent)==0 || Controls.IsVisible || !cfg.Topmost || !Topmost ||
+           PinGlyph.RenderTransform is not System.Windows.Media.RotateTransform {Angle:-45})
+            throw new Exception("Lock auto-topmost or click-through failed");
         var shortcut=Art.Notice;
         Lock(null,new());
         if((GetStyle(handle,ExStyle)&Transparent)!=0) throw new Exception("Unlock failed");
+        if(!cfg.Topmost || !Topmost) throw new Exception("Locked auto-topmost did not persist after unlock");
         Play(null,new());
         if(!Playing) throw new Exception("Local resume failed");
         Play(null,new());
@@ -460,7 +471,8 @@ public partial class MainWindow : Window
         if(pinShown==cfg.Topmost && pinTheme==Art.Theme) return;
         pinShown=cfg.Topmost;
         pinTheme=Art.Theme;
-        PinButton.Content="\uE718";
+        PinGlyph.Text="\uE840";
+        ((System.Windows.Media.RotateTransform)PinGlyph.RenderTransform).Angle=cfg.Topmost?-45:0;
         PinButton.Foreground=cfg.Topmost?Surface.Ink(Surface.Themes[Art.Theme].Active):Surface.Ink(0xFFFFFF,145);
         PinButton.Opacity=cfg.Topmost?1:.62;
         PinButton.ToolTip=cfg.Topmost?"窗口已置顶 · 点击取消置顶":"窗口未置顶 · 点击置顶";
@@ -512,8 +524,15 @@ public partial class MainWindow : Window
         Hover(null,null);
         if(locked)
         {
+            if(!cfg.Topmost || !Topmost)
+            {
+                cfg.Topmost=true;
+                Topmost=true;
+                SyncPin();
+                Save();
+            }
             bool ok=RegisterHotKey(handle,Hotkey,0x4003,0x4C);
-            Notice(ok?"已穿透 · Ctrl + Alt + L 或双击托盘解锁":"已穿透 · 双击托盘图标解锁");
+            Notice(ok?"已置顶并穿透 · Ctrl + Alt + L 或双击托盘解锁":"已置顶并穿透 · 双击托盘图标解锁");
         }
         else { UnregisterHotKey(handle,Hotkey); Notice("已解锁"); }
     }
