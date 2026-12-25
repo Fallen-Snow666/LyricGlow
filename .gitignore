@@ -1,0 +1,50 @@
+# Local .NET SDK and build output
+.dotnet/
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+*.trx
+*.nupkg
+*.snupkg
+dotnet-install.ps1
+
+# Locally published single-file release (use GitHub Releases or scripts/build.ps1)
+release/
+
+# Verification output
+frames/
+check.txt
+source-check.txt
+ui-check.txt
+hover.png
+theme.png
+menu.png
+fonts.png
+sync.png
+mashan.png
+xiaowei.png
+bilingual.png
+narrow.png
+language-*.png
+estimated.png
+*.log
+
+# IDE and user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Patch leftovers
+*.orig
+*.rej

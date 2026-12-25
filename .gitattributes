@@ -1,0 +1,30 @@
+# Normalize line endings in text files; keep distributable assets byte-for-byte.
+* text=auto
+
+*.cs text diff=csharp
+*.csproj text
+*.props text
+*.targets text
+*.sln text eol=crlf
+*.xaml text
+*.md text
+*.txt text
+*.yml text
+*.yaml text
+*.json text
+*.ps1 text
+*.sh text eol=lf
+
+*.png binary
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.ttc binary
+*.exe binary
+*.dll binary
+*.pdb binary
+*.nupkg binary

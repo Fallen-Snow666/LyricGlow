@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Windows x64 build and offline checks
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build and run offline regression checks
+        shell: pwsh
+        run: pwsh -NoProfile -File .\scripts\verify.ps1
+
+      - name: Publish framework-dependent single-file build
+        shell: pwsh
+        run: pwsh -NoProfile -File .\scripts\build.ps1 -OutputDirectory artifacts\win-x64
+
+      - name: Smoke test published executable
+        shell: pwsh
+        run: |
+          $dir = Join-Path ([IO.Path]::GetTempPath()) ("lyricglow-ci-" + [Guid]::NewGuid().ToString("N"))
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          try {
+            $exe = Join-Path $PWD "artifacts\win-x64\QQMusicLyricGlow.exe"
+            $process = Start-Process -FilePath $exe -ArgumentList "--offline-check" -WorkingDirectory $dir -PassThru -Wait
+            $report = Join-Path $dir "check.txt"
+            if (Test-Path $report) { Get-Content $report -Encoding UTF8 }
+            if ($process.ExitCode -ne 0) { throw "Published executable failed offline checks: $($process.ExitCode)" }
+          }
+          finally {
+            Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: LyricGlow-win-x64
+          path: artifacts/win-x64/
+          if-no-files-found: error
+          retention-days: 7

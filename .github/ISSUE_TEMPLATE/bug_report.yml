@@ -1,0 +1,103 @@
+name: 缺陷报告
+description: 报告可复现的错误、崩溃、错位或兼容性问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认使用的是最新正式版本，并删除日志中的账号、Cookie、Token 和私人路径。
+        安全问题请按仓库的 SECURITY.md 私下报告，不要填写此公开表单。
+
+  - type: input
+    id: version
+    attributes:
+      label: 浮光版本
+      description: 正式版本号，或构建时的提交短哈希
+      placeholder: "例如 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: player
+    attributes:
+      label: 正在使用的播放器
+      options:
+        - QQ 音乐
+        - 网易云音乐
+        - 酷狗音乐
+        - 汽水音乐
+        - Apple Music
+        - Spotify
+        - 其他播放器（在下方注明）
+        - 不使用播放器，仅预览本地歌词
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: 系统与显示环境
+      description: Windows 版本、显示缩放比例；渲染或字体问题请注明分辨率和字体
+      placeholder: "例如 Windows 11 23H2，125% 缩放"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: 歌词平台设置
+      options:
+        - 自动
+        - QQ 音乐
+        - 网易云
+        - 酷狗
+        - 汽水
+        - LRCLIB
+        - 手动导入或本地歌词目录
+        - 不清楚
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动到出现问题的最短操作序列
+      placeholder: |
+        1. 打开……
+        2. 播放……
+        3. 右键选择……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如有报错文本、check.txt 摘要或截图，请先脱敏后附上
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 是否可稳定复现、是否只在特定歌曲/进度/平台出现、是否关闭联网或跨平台同步
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，未发现相同问题。
+          required: true
+        - label: 我提交的内容不含凭据、私人歌词库或未脱敏的个人数据。
+          required: true
