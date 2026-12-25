@@ -4,7 +4,8 @@
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <DefaultItemExcludes>$(DefaultItemExcludes);.dotnet/**;release/**;tests/**</DefaultItemExcludes>
+    <AssemblyName>QQMusicLyricGlow</AssemblyName>
+    <RootNamespace>QQMusicLyricGlow</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <ApplicationIcon>Glow.ico</ApplicationIcon>
@@ -20,7 +21,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Lyricify.Lyrics.Helper" Version="0.2.1" />
-    <None Update="ThirdPartyNotices.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Include="..\..\docs\ThirdPartyNotices.txt" Link="ThirdPartyNotices.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <Resource Include="Assets/**/*.ttf" />
     <Resource Include="Assets/**/OFL.txt" />
   </ItemGroup>

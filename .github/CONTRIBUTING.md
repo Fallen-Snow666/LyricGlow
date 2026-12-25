@@ -19,7 +19,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1 -Includ
 
 ## 代码地图
 
-先阅读 [架构说明](docs/ARCHITECTURE.md)。几个常用入口：
+先阅读 [架构说明](../docs/ARCHITECTURE.md)。应用源码位于 `src/LyricGlow/`，以下为几个常用入口：
 
 | 想修改的内容 | 起点 |
 | --- | --- |
@@ -41,8 +41,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1 -Includ
 - 新增歌词格式时保留停顿、绝对时间和原文空白；无法确定的时间宁可不标为逐字，也不要伪造精确度。
 - 新增文字系统时要同时提供字体回退、正确阅读方向和整句塑形路径；不能用逐字拆画破坏阿拉伯文连写或印地文连字。
 - 解密只处理公开歌词文本格式；不要提交音频、登录凭据、账号 Cookie、付费接口绕过或其他人的私有数据。
-- 保持现有 UI 的中文文案、紧凑风格和键盘行为。新增资源必须在 `QQMusicLyricGlow.csproj` 中声明，并验证单文件发布。
-- 引入新依赖前先确认许可证、维护状态和包体积，并把许可证补到 `ThirdPartyNotices.txt`。不要移除现有第三方声明。
+- 保持现有 UI 的中文文案、紧凑风格和键盘行为。新增资源必须在 `LyricGlow.csproj` 中声明，并验证单文件发布。
+- 引入新依赖前先确认许可证、维护状态和包体积，并把许可证补到 `docs/ThirdPartyNotices.txt`。不要移除现有第三方声明。
 
 ## 测试与验证
 
@@ -76,7 +76,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1 -Includ
 
 ## 许可证
 
-除明确标注的第三方组件外，本项目自有代码与文档以 [MIT License](LICENSE) 授权。提交贡献即表示你同意按同一许可证提供该贡献，并确认它不侵犯他人权利。第三方依赖、字体和原样保留的源码继续遵守各自许可证，见 [ThirdPartyNotices.txt](ThirdPartyNotices.txt)。
+除明确标注的第三方组件外，本项目自有代码与文档以 [MIT License](../LICENSE) 授权。提交贡献即表示你同意按同一许可证提供该贡献，并确认它不侵犯他人权利。第三方依赖、字体和原样保留的源码继续遵守各自许可证，见 [ThirdPartyNotices.txt](../docs/ThirdPartyNotices.txt)。
 
 ## 报告问题
 

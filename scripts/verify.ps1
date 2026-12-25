@@ -28,13 +28,13 @@ if (-not $dotnet) {
     throw "No .NET SDK found. Install the .NET 8 SDK or place a local SDK at .dotnet/dotnet.exe."
 }
 
-$project = Join-Path $root "QQMusicLyricGlow.csproj"
+$project = Join-Path $root "src\LyricGlow\LyricGlow.csproj"
 & $dotnet build $project -c $Configuration --nologo
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet build failed with exit code $LASTEXITCODE."
 }
 
-$exe = Join-Path $root "bin\$Configuration\net8.0-windows10.0.19041.0\QQMusicLyricGlow.exe"
+$exe = Join-Path $root "src\LyricGlow\bin\$Configuration\net8.0-windows10.0.19041.0\QQMusicLyricGlow.exe"
 if (-not (Test-Path $exe -PathType Leaf)) {
     throw "Build output not found: $exe"
 }

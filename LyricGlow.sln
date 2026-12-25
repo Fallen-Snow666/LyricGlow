@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QQMusicLyricGlow", "QQMusicLyricGlow.csproj", "{D1B4A936-9388-48DD-932D-F024288CA96F}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{D544C4F1-D55B-461E-8F09-B7A1E17D446B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LyricGlow", "src\LyricGlow\LyricGlow.csproj", "{CFC6F326-36C8-446B-8756-3955587E7554}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -14,9 +16,12 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{D1B4A936-9388-48DD-932D-F024288CA96F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D1B4A936-9388-48DD-932D-F024288CA96F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D1B4A936-9388-48DD-932D-F024288CA96F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D1B4A936-9388-48DD-932D-F024288CA96F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFC6F326-36C8-446B-8756-3955587E7554}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFC6F326-36C8-446B-8756-3955587E7554}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFC6F326-36C8-446B-8756-3955587E7554}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFC6F326-36C8-446B-8756-3955587E7554}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CFC6F326-36C8-446B-8756-3955587E7554} = {D544C4F1-D55B-461E-8F09-B7A1E17D446B}
 	EndGlobalSection
 EndGlobal

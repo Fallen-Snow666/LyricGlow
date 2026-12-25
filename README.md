@@ -6,12 +6,12 @@
 
 浮光（LyricGlow）是一个开源的 Windows 桌面歌词应用。它跟随任意支持系统媒体控制（SMTC）的播放器，把歌词逐字渐亮、上浮，并支持多语言原文与中文译文、字体库和本地逐字歌词。QQ 音乐、网易云音乐、酷狗音乐和汽水音乐会自动优先使用各自的逐字时间轴；其他播放器也能跟随，并可使用任意受支持的歌词平台。无需登录播放器账号，不采集音频，也不改动播放器或它的设置。
 
-![使用原创示例文字录制的无声预览](LyricGlow.gif)
+![使用原创示例文字录制的无声预览](docs/assets/LyricGlow.gif)
 
 ## 获取与运行
 
 - **正式版本**：从本仓库的 Releases 页面下载 `QQMusicLyricGlow.exe` 和 `ThirdPartyNotices.txt`，按发布说明核对 SHA-256。程序需要 Windows 10（19041+）/ Windows 11 x64 和 .NET 8 桌面运行时。
-- **从源码运行**：按下文「构建与测试」生成，或执行 `dotnet run --project QQMusicLyricGlow.csproj`。
+- **从源码运行**：按下文「构建与测试」生成，或执行 `dotnet run --project src\LyricGlow\LyricGlow.csproj`。
 - 双击程序启动，打开播放器并播放歌曲。关掉播放器自带的「桌面歌词」即可避免重叠。已经启动时再次双击可解锁。
 
 `浮光`、`LyricGlow` 是项目与产品名称；项目文件、命名空间和可执行文件保留 `QQMusicLyricGlow` 这一历史标识，以兼容已有设置、快捷方式和构建脚本。
@@ -26,7 +26,7 @@
 - **字体** 可搜索、滚动和切换字体，选择是否加粗当前句。字体列表会列出内置字体、系统字体和已导入字体。选择后立即生效。
 - **同步** 可查看当前歌词中有逐字时间的行数，切换歌词平台，选择本地歌词目录，开关联网匹配与跨平台逐字同步，校正时间、导入歌词或重新匹配。
 
-![显示和字体设置](SettingsPreview.png)
+![显示和字体设置](docs/assets/SettingsPreview.png)
 
 ## 多平台跟随与平台选择
 
@@ -45,7 +45,7 @@
 
 可以在同一页手动选择 **QQ 音乐、网易云、酷狗、汽水或 LRCLIB**。手动选择只改变优先级：所选平台先查；它没有结果时，仍按上表回退。首选平台已经给出歌词时，会保留它的歌词文本和原生时间轴，不会仅仅因为别的平台有逐字时间就换掉首选结果。同步页会显示本次实际采用的来源、格式和逐字行数。
 
-![歌词平台选择](PlatformsPreview.png)
+![歌词平台选择](docs/assets/PlatformsPreview.png)
 
 Apple Music 和 Spotify 在这里是**播放来源**：浮光读取它们的 SMTC 播放信息，但不会使用 Apple Media User Token、Spotify Cookie 或账号凭据抓取这两家的原生歌词，只使用 LRCLIB、QQ 音乐等公开歌词服务。LRCLIB 提供逐行 LRC；开启跨平台逐字同步后，可能由其他平台补上逐字时间。
 
@@ -55,7 +55,7 @@ Apple Music 和 Spotify 在这里是**播放来源**：浮光读取它们的 SMT
 
 右键打开「显示 → 原文与译文」，默认开启。英文、韩文、日文、俄文、阿拉伯文、泰文、印地文等非中文原句显示在上方，中文译文在下面跟随当前句。英文长句按单词换行，韩文按音节、中文按字逐个上浮并渐亮。关闭双语、缺少译文或原句本身是中文时，第二行显示下一句。
 
-![韩文原句与中文译文](LanguagesPreview.png)
+![韩文原句与中文译文](docs/assets/LanguagesPreview.png)
 
 默认「微软雅黑」及导入的自定义字体都带有 Windows 多语言回退链：简体与繁体中文、日文、韩文、拉丁、希腊、西里尔、阿拉伯、希伯来、泰文、南亚及东南亚文字会按字形可用性选用 Microsoft YaHei UI、Microsoft JhengHei UI、Yu Gothic UI、Malgun Gothic、Segoe UI、Leelawadee UI、Nirmala UI、Global User Interface 等字体。自定义字体缺少某个字形时不会显示成方块；也可以在字体页直接选择 Malgun Gothic、Yu Gothic UI 等字体。
 
@@ -72,7 +72,7 @@ Apple Music 和 Spotify 在这里是**播放来源**：浮光读取它们的 SMT
 [00:04.50]绽放
 ```
 
-![英文原句与中文译文](BilingualPreview.png)
+![英文原句与中文译文](docs/assets/BilingualPreview.png)
 
 ## 逐字时间轴与解码
 
@@ -82,7 +82,7 @@ Apple Music 和 Spotify 在这里是**播放来源**：浮光读取它们的 SMT
 
 在线查询 QQ 歌曲时，先向 QQ 的 `lyric_download.fcg` 请求加密歌词容器，由 [QQMusicDecoder](https://github.com/WXRIW/QQMusicDecoder) 的 `Decrypter.DecryptLyrics` 完成十六进制 TripleDES 解密和 Inflate 解压，再用 [Lyricify.Lyrics.Helper](https://github.com/WXRIW/Lyricify-Lyrics-Helper) 的 `QrcParser` 解析每句的绝对字时标。加密容器不可用时，回退到旧的明文 QRC 接口和 AMLL YRC 库。歌词原文、译文和行间停顿都保留。
 
-`QQMusicDecoder` 已并入 Lyricify 上游，但这里仍直接保留并使用 `QQMusicDecoder` 的 `Decrypter.cs`、`DESHelper.cs`，用于 QQ 的加密 QRC；Lyricify 负责统一歌词模型和 QRC/KRC 解析。依赖与许可见 [第三方声明](ThirdPartyNotices.txt)。
+`QQMusicDecoder` 已并入 Lyricify 上游，但这里仍直接保留并使用 `QQMusicDecoder` 的 `Decrypter.cs`、`DESHelper.cs`，用于 QQ 的加密 QRC；Lyricify 负责统一歌词模型和 QRC/KRC 解析。依赖与许可见 [第三方声明](docs/ThirdPartyNotices.txt)。
 
 右键浮光打开「同步」，拖入歌词文件，或点击「导入歌词」。支持：
 
@@ -112,11 +112,11 @@ Apple Music 和 Spotify 在这里是**播放来源**：浮光读取它们的 SMT
 
 ## 字体库
 
-内置 [站酷小薇](Assets/ZCOOLXiaoWei/OFL.txt) 与 [Ma Shan Zheng](Assets/MaShanZheng/OFL.txt)，均来自 Google Fonts，使用 SIL Open Font License 1.1 授权。原始字体文件和许可证已随程序嵌入。
+内置 [站酷小薇](src/LyricGlow/Assets/ZCOOLXiaoWei/OFL.txt) 与 [Ma Shan Zheng](src/LyricGlow/Assets/MaShanZheng/OFL.txt)，均来自 Google Fonts，使用 SIL Open Font License 1.1 授权。原始字体文件和许可证已随程序嵌入。
 
 可在「字体 → 导入字体」选择一个或多个 TTF、OTF、TTC 文件，也能把文件拖到未锁定的窗口。程序把副本保存到 %LocalAppData%\LyricGlow\Fonts，不改动系统字体。导入多份时应用第一款，其他字体可从列表选择。字体缺少特定字形时，Windows 会尝试回退到可用字体。请使用可信且有权使用的字体。
 
-![站酷小薇与马善政毛笔楷书](FontPreview.png)
+![站酷小薇与马善政毛笔楷书](docs/assets/FontPreview.png)
 
 ## 使用
 
@@ -159,11 +159,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
 `scripts/build.ps1` 等价于下面的手动发布命令，并会检查 `QQMusicLyricGlow.exe` 与 `ThirdPartyNotices.txt` 是否齐全：
 
 ```powershell
-dotnet publish .\QQMusicLyricGlow.csproj -c Release -r win-x64 --self-contained false `
+dotnet publish .\src\LyricGlow\LyricGlow.csproj -c Release -r win-x64 --self-contained false `
   -p:PublishSingleFile=true -p:DebugType=None -o .\release
 ```
 
-发布采用依赖系统 .NET 8 桌面运行时的 win-x64 单文件。`release/`、`bin/`、`obj/` 和验证输出都是本地产物，不进入 Git。更多约定见 [贡献指南](CONTRIBUTING.md) 和 [发布清单](docs/RELEASING.md)。
+发布采用依赖系统 .NET 8 桌面运行时的 win-x64 单文件。`release/`、`bin/`、`obj/` 和验证输出都是本地产物，不进入 Git。更多约定见 [贡献指南](.github/CONTRIBUTING.md) 和 [发布清单](docs/RELEASING.md)。
 
 启动参数：
 
@@ -178,11 +178,11 @@ dotnet publish .\QQMusicLyricGlow.csproj -c Release -r win-x64 --self-contained 
 ## 参与开源
 
 - 架构、模块职责和扩展新播放器/歌词来源的方法见 [架构说明](docs/ARCHITECTURE.md)。
-- 开发环境、测试要求和 PR 约定见 [贡献指南](CONTRIBUTING.md)。
-- 缺陷与功能建议使用 GitHub Issue 表单；界面变化可参考 [设置页截图](PlatformsPreview.png)。
-- 安全漏洞请按 [安全策略](SECURITY.md) 私下报告，不要公开贴出利用细节或账号数据。
+- 开发环境、测试要求和 PR 约定见 [贡献指南](.github/CONTRIBUTING.md)。
+- 缺陷与功能建议使用 GitHub Issue 表单；界面变化可参考 [设置页截图](docs/assets/PlatformsPreview.png)。
+- 安全漏洞请按 [安全策略](.github/SECURITY.md) 私下报告，不要公开贴出利用细节或账号数据。
 - 版本变化记录在 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 
-本项目自有的源码、文档和原创预览素材采用 [MIT License](LICENSE) 开源，版权归 LyricGlow contributors 所有。第三方组件、字体和原样保留的源码继续遵守其各自许可证；分发程序时请一并保留 [ThirdPartyNotices.txt](ThirdPartyNotices.txt)。
+本项目自有的源码、文档和原创预览素材采用 [MIT License](LICENSE) 开源，版权归 LyricGlow contributors 所有。第三方组件、字体和原样保留的源码继续遵守其各自许可证；分发程序时请一并保留 [ThirdPartyNotices.txt](docs/ThirdPartyNotices.txt)。

@@ -34,7 +34,7 @@ if (-not $dotnet) {
     throw "No .NET SDK found. Install the .NET 8 SDK or place a local SDK at .dotnet/dotnet.exe."
 }
 
-$project = Join-Path $root "QQMusicLyricGlow.csproj"
+$project = Join-Path $root "src\LyricGlow\LyricGlow.csproj"
 $targetExe = Join-Path $OutputDirectory "QQMusicLyricGlow.exe"
 if (Test-Path $targetExe -PathType Leaf) {
     try {

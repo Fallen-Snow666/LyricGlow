@@ -4,7 +4,10 @@
 
 ## [Unreleased]
 
-暂无。
+### Changed
+
+- 整理仓库目录：应用源码、WPF 文件、资源与第三方源码迁入 `src/LyricGlow/`，预览图片迁入 `docs/assets/`，贡献、行为准则与安全文档归入 `.github/`，第三方声明迁入 `docs/`。根目录只保留 README、LICENSE、CHANGELOG、解决方案与工程配置。
+- 解决方案、构建脚本、验证脚本、CI 和文档路径同步新布局；发布产物仍为 `QQMusicLyricGlow.exe` 与 `ThirdPartyNotices.txt`，设置、快捷方式与用户数据位置不变。
 
 ## [1.2.1] - 2026-12-26
 
